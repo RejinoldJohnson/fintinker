@@ -1,0 +1,25 @@
+services:
+  # Frontend Service (React/Vite)
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80" # Map host port 5173 to container port 80 (nginx)
+    depends_on:
+      - auth
+      - core
+
+  # Authentication Microservice
+  auth:
+    build: ./services/auth
+    ports:
+      - "8001:8000" # Map host port 8001 to container port 8000
+    env_file:
+      - ./.env # Pass environment variables from .env file
+
+  # Core Logic Microservice
+  core:
+    build: ./services/core
+    ports:
+      - "8002:8000" # Map host port 8002 to container port 8000
+    env_file:
+      - ./.env # Pass environment variables from .env file

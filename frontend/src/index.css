@@ -1,0 +1,11 @@
+@tailwind base;
+
+/* Your custom global styles can go here */
+body {
+  font-family: 'Rubik', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@tailwind components;
+@tailwind utilities;
